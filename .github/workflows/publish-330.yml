@@ -1,0 +1,44 @@
+name: Publish unsigned beta 3.3.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-330.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'Storm4105/VolumeLock' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the two pinned builds and publish as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Storm4105/VolumeLock
+        run: |
+          set -euo pipefail
+          commit=2b3020a2a4ae587b01160f3091001d47e3bf79d2
+          for name in VolumeLockSetup-3.3.exe VolumeLock-3.3-portable.zip SHA256SUMS.txt; do
+            curl -fsS "https://raw.githubusercontent.com/Storm4105/VolumeLock/$commit/downloads/$name" -o "$name"
+          done
+          sha256sum --check SHA256SUMS.txt
+          cat > notes.md <<'END'
+          **Unsigned beta for Windows 10 and 11 (x64).** Windows may display an unknown-publisher or SmartScreen warning. Verify the SHA-256 checksums before running either download.
+          
+          Choose **VolumeLockSetup-3.3.exe** for the installation wizard or extract **VolumeLock-3.3-portable.zip** and open VolumeLock.exe. For upgrades, export a backup in Settings → Backup and exit the old copy before switching editions.
+          
+          ### What changed
+          - The audio engine runs independently of the mixer window. New sessions get volume corrections before icon loading and settings writes.
+          - Set automatic profile priority with Up and Down in Settings → Profiles. The first matching rule wins.
+          - VolumeLock recognizes more app updates without merging unrelated installation folders.
+          - Settings now have dark shortcut fields and clearer selections.
+          
+          ### Also new since the 3.1 beta
+          Manage custom profiles, reorder favorites, choose fade timing, lock a microphone level and opt into daily update checks. Forgotten apps stay hidden until you restore them.
+          
+          ### Known limits
+          Windows can play a brief sound before notifying VolumeLock. This is not a hard audio limiter. Previously saved duplicates are not merged automatically. Extended overnight stability and physical device disconnects remain unverified.
+          
+          [Report an issue](https://github.com/Storm4105/VolumeLock/issues) with your Windows version and steps to reproduce it. Please keep personal paths and backup files private.
+          END
+          gh release create v3.3.0 VolumeLockSetup-3.3.exe VolumeLock-3.3-portable.zip SHA256SUMS.txt --prerelease --target "$commit" --title "VolumeLock 3.3.0 — Unsigned beta" --notes-file notes.md
