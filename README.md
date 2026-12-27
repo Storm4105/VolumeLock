@@ -2,15 +2,23 @@
 
 Keep each Windows app at the volume you choose. VolumeLock runs in the notification area and remembers your mixer levels, even when apps restart or create new audio sessions.
 
-**[3.1.0 beta](https://github.com/Storm4105/VolumeLock/releases/tag/v3.1.0) · Windows 10 and 11 · x64**
+**3.3.0 beta · Windows 10 and 11 · x64**
 
 > [!WARNING]
 > This beta is unsigned. Windows may display an unknown-publisher or SmartScreen warning. Only use files from this repository and verify the [SHA-256 checksums](downloads/SHA256SUMS.txt). Keep your security protections enabled.
 
 | Download | Getting started |
 | --- | --- |
-| [Windows installer](https://github.com/Storm4105/VolumeLock/releases/download/v3.1.0/VolumeLockSetup-3.1.exe) | Run setup and choose whether to start with Windows and create a desktop shortcut. Installs for the current user. |
-| [Portable ZIP](https://github.com/Storm4105/VolumeLock/releases/download/v3.1.0/VolumeLock-3.1-portable.zip) | Extract the ZIP and open **VolumeLock.exe**. No installer required. |
+| [Windows installer](https://raw.githubusercontent.com/Storm4105/VolumeLock/main/downloads/VolumeLockSetup-3.3.exe) | Run setup and choose whether to start with Windows and create a desktop shortcut. Installs for the current user. |
+| [Portable ZIP](https://raw.githubusercontent.com/Storm4105/VolumeLock/main/downloads/VolumeLock-3.3-portable.zip) | Extract the ZIP and open **VolumeLock.exe**. No installer required. |
+
+## What changed in 3.3
+
+Volume enforcement runs on its own thread, so opening a dialog or redrawing the mixer doesn't hold up audio corrections. VolumeLock applies reductions before loading icons or saving settings. It also recognizes common versioned install folders and build filenames, which helps keep rules across app updates.
+
+**Choose which profile wins.** Open **Settings → Profiles**, select a rule and use **Up** or **Down**. Click **Save**. If several matching apps are running, VolumeLock uses the first rule on the list. When they close, it returns to your manual profile.
+
+![Profile priorities with example rules for games, music and streaming](images/profile-priorities.png)
 
 ## Set your mix
 
@@ -39,13 +47,20 @@ Keep each Windows app at the volume you choose. VolumeLock runs in the notificat
 
 *Screenshots use example settings.*
 
+## More controls
+
+- **Forgotten apps** stay hidden and under Windows control across restarts. Restore one from the tray menu or **Settings → General → Forgotten apps** to recover its saved rules.
+- **Microphone lock** is optional. Choose an input and percentage under **Settings → Audio**. VolumeLock adjusts the input level without recording audio or changing the microphone mute switch.
+- **Fades** smooth intentional profile and mute changes. Choose a duration in **Settings → Audio**.
+- **Favorites** can be reordered by dragging a star or app name. Use **Manage profiles** in the profile menu to duplicate or rename a mix.
+
 ## What to expect in the beta
 
-VolumeLock controls Windows playback sessions. Independent in-app sliders, microphone gain and device master volume are separate. A session can briefly play at its original level before correction. A ceiling is not a hard audio limiter.
+VolumeLock controls Windows playback sessions. Independent in-app sliders and playback device master volume are separate. A session can briefly play at its original level before correction. A ceiling is not a hard audio limiter.
 
 Closing the window keeps locks active. Choose **Exit** from the tray menu to stop VolumeLock. To uninstall the installed edition, use Windows Settings → Apps. Saved preferences remain in `%LOCALAPPDATA%\VolumeLock`. The portable edition uses the same settings folder.
 
-Settings and diagnostics are stored locally. Manual update checks request the public version file from GitHub by default. Backups can contain local file paths. Keep them private.
+Settings and diagnostics are stored locally. Manual checks and optional daily notifications read the public version file from GitHub by default. Updates are never installed automatically. Backups can contain local file paths. Keep them private.
 
 ## Feedback
 
