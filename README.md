@@ -2,15 +2,15 @@
 
 Keep each Windows app at the volume you choose. VolumeLock runs in the notification area and remembers your mixer levels, even when apps restart or create new audio sessions.
 
-**3.3.0 beta · Windows 10 and 11 · x64**
+**[3.3.0 beta](https://github.com/Storm4105/VolumeLock/releases/tag/v3.3.0) · Windows 10 and 11 · x64**
 
 > [!WARNING]
 > This beta is unsigned. Windows may display an unknown-publisher or SmartScreen warning. Only use files from this repository and verify the [SHA-256 checksums](downloads/SHA256SUMS.txt). Keep your security protections enabled.
 
 | Download | Getting started |
 | --- | --- |
-| [Windows installer](https://raw.githubusercontent.com/Storm4105/VolumeLock/main/downloads/VolumeLockSetup-3.3.exe) | Run setup and choose whether to start with Windows and create a desktop shortcut. Installs for the current user. |
-| [Portable ZIP](https://raw.githubusercontent.com/Storm4105/VolumeLock/main/downloads/VolumeLock-3.3-portable.zip) | Extract the ZIP and open **VolumeLock.exe**. No installer required. |
+| [Windows installer](https://github.com/Storm4105/VolumeLock/releases/download/v3.3.0/VolumeLockSetup-3.3.exe) | Run setup and choose whether to start with Windows and create a desktop shortcut. Installs for the current user. |
+| [Portable ZIP](https://github.com/Storm4105/VolumeLock/releases/download/v3.3.0/VolumeLock-3.3-portable.zip) | Extract the ZIP and open **VolumeLock.exe**. No installer required. |
 
 ## What changed in 3.3
 
